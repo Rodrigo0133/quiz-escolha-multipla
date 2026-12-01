@@ -5,6 +5,6 @@ export type ApiResponse<T> = | {
   data: T,
 } | {
   sucess: false,
-  message: false,
-  data: never
+  message: string,
+  data?: never
 }
