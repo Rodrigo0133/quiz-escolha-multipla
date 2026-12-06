@@ -2,7 +2,7 @@ import type { RequestHandler } from "express";
 import type z from "zod";
 import type { ApiResponse } from "../types/ApiResponse.js";
 
-export function VerificarBody(schema: z.ZodObject): RequestHandler {
+export function VerificarBody(schema: z.ZodType): RequestHandler {
   return (req, res, next) => {
     const resultado = schema.safeParse(req.body);
 
