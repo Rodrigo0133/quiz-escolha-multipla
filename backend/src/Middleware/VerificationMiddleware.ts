@@ -7,12 +7,10 @@ export function VerificarBody(schema: z.ZodType): RequestHandler {
     const resultado = schema.safeParse(req.body);
 
     if (!resultado.success) {
-      const response: ApiResponse<never> = {
+      res.status(400).json({
         sucess: false,
         message: "Dados inválidos.",
-      };
-
-      res.status(400).json(response);
+      } satisfies ApiResponse<never>);
       return;
     }
 
